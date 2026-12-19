@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Horizon Lab — WebGL2 Black Hole Simulator</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <canvas id="gl-canvas"></canvas>
+
+    <div id="hud" class="hud">
+      <header class="hud-header">
+        <div>
+          <span class="badge">WEBGL2 // GEODESIC RAYMARCHER</span>
+          <h1>Event Horizon Lab</h1>
+        </div>
+        <button id="toggle-hud" class="btn-icon" title="Toggle HUD (H)">H</button>
+      </header>
+
+      <section class="panel telemetry">
+        <div class="stat">
+          <span class="label">Schwarzschild R<sub>s</sub></span>
+          <span id="stat-rs" class="value">1.00</span>
+        </div>
+        <div class="stat">
+          <span class="label">Photon Sphere</span>
+          <span id="stat-photon" class="value">1.50</span>
+        </div>
+        <div class="stat">
+          <span class="label">ISCO</span>
+          <span id="stat-isco" class="value">3.00</span>
+        </div>
+        <div class="stat">
+          <span class="label">FPS</span>
+          <span id="stat-fps" class="value">60</span>
+        </div>
+      </section>
+
+      <section class="panel controls">
+        <div class="presets">
+          <button class="preset-btn active" data-preset="gargantua">Gargantua</button>
+          <button class="preset-btn" data-preset="sgrA">Sgr A*</button>
+          <button class="preset-btn" data-preset="m87">M87*</button>
+          <button class="preset-btn" data-preset="quasar">Quasar</button>
+        </div>
+
+        <label class="control">
+          <span>Mass (M) <em id="val-mass">1.00</em></span>
+          <input id="ctrl-mass" type="range" min="0.4" max="2.2" step="0.01" value="1.0" />
+        </label>
+
+        <label class="control">
+          <span>Disk Spin <em id="val-spin">1.20</em></span>
+          <input id="ctrl-spin" type="range" min="0.0" max="3.0" step="0.01" value="1.2" />
+        </label>
+
+        <label class="control">
+          <span>Disk Density <em id="val-density">1.15</em></span>
+          <input id="ctrl-density" type="range" min="0.2" max="2.5" step="0.01" value="1.15" />
+        </label>
+
+        <label class="control">
+          <span>Doppler Shift <em id="val-doppler">0.75</em></span>
+          <input id="ctrl-doppler" type="range" min="0.0" max="1.5" step="0.01" value="0.75" />
+        </label>
+
+        <div class="actions">
+          <button id="btn-pause" class="btn">Pause</button>
+          <button id="btn-reset" class="btn">Reset View</button>
+        </div>
+      </section>
+
+      <footer class="hud-footer">
+        Drag to orbit &middot; Scroll to zoom &middot; Space to pause &middot; H to hide HUD
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
